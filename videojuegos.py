@@ -108,7 +108,8 @@ def mostrar_inventario():
 
     for videojuego in inventario:
         mostrar_juego(videojuego)
-        
+
+# Funciones de búsqueda del submenu busquedas:       
 def buscar_por_codigo():
     while True:
         codigo = input("Ingrese el código del videojuego: ").strip().upper()
@@ -184,11 +185,22 @@ def registrar_venta():
         return
     videojuego["cantidad"] -= cantidad_vendida
     total_venta = cantidad_vendida * videojuego["precio"]
-    print("=== FACTURA DE VENTA ===")
-    print(" ")
+    descuento = 0
+    if total_venta >= 500000:
+        print("¡Venta exitosa! Ha obtenido un descuento del 10% por su compra.")
+        descuento = total_venta * 0.10
+        total_venta = total_venta - descuento
+    
+    print("="*10)
+    print("FACTURA DE VENTA")
+    print("="*10)
     mostrar_juego(videojuego)
+    print("="*10)
+    print(f"Cantidad vendida: {cantidad_vendida}")
+    if descuento > 0:
+        print(f"Valor del descuento: {descuento}")
     print(f"Total de la venta: {total_venta}\n")
-    print(" ")
+    print("="*10)
     print("Gracias por su compra. ¡Disfrute su videojuego!")
     print(" ")
     print("Venta registrada exitosamente.")
